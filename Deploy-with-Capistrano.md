@@ -104,7 +104,7 @@ deploy with Capistrano
 
           after :publishing, :restart
         end
-9. *добавляем следующие строки для корректной работы `rbenv`:*
+9. *добавляем следующие строки для корректной работы `rbenv` ([отсюда](https://github.com/capistrano/rbenv) + [этот фикс](https://github.com/seuros/capistrano-sidekiq/issues/124)):*
 
         # rbenv
         set :rbenv_type, :user # or :system, depends on your rbenv setup
