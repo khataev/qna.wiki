@@ -1,0 +1,1 @@
+Устанавливаем по [этой инструкции](https://github.com/khataev/rails-nginx-passenger-ubuntu)
