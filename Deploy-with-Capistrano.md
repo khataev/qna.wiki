@@ -104,7 +104,7 @@ deploy with Capistrano
 
           after :publishing, :restart
         end
-9. *добавляем следующие строки для корректной работы `rbenv` ([отсюда](https://github.com/capistrano/rbenv) + [этот фикс](https://github.com/seuros/capistrano-sidekiq/issues/124)):*
+9. *добавляем следующие строки для корректной работы `rbenv` ([отсюда](https://github.com/capistrano/rbenv) + [этот фикс](https://github.com/seuros/capistrano-sidekiq/issues/124)) + [этот фикс](https://github.com/capistrano/bundler/issues/45):*
 
         # rbenv
         set :rbenv_type, :user # or :system, depends on your rbenv setup
@@ -112,6 +112,7 @@ deploy with Capistrano
 
         set :rbenv_prefix, "RBENV_ROOT=#{fetch(:rbenv_path)} RBENV_VERSION=#{fetch(:rbenv_ruby)} #{fetch(:rbenv_path)}/bin/rbenv exec"
         set :rbenv_roles, :all # default value
+        set :bundle_binstubs, nil
 
 **теперь редактируем `config/deploy/production.rb`**
 
